@@ -61,6 +61,8 @@ K.paintRect(boxName, face, [x, y, z], [x, y, z], color)        // a rectangle of
 K.pattern(color, 'pads')    // Roblox-style studs on that color (skin colors only). Call it after every box is placed
 K.glow(color, 1)            // make that color glow
 walkAnim(K)                 // a 2 second walk. Call it last (import { walkAnim } from '../../tools/ai/walk.mjs')
+K.shell(part, name, { color, rings: [[y, halfW, halfD], …], sides: 8, colors, axis })   // a round body or head as a shell of plates (section 10)
+K.stick(part, name, onBox, [across, up], [w, h, t], color, { shape, spin })             // a thin block lying flat on a plate or a box face (section 10)
 ```
 
 ## 4. Shapes (eleven, all with corners; there are no round shapes)
@@ -126,7 +128,7 @@ const res = K.BM.applyOps(K.P, ops); if (res.errors.length) throw new Error(res.
 
 - Tail: one part per segment, as in the templates. To make only the tip pointed, give the last bar `{ shape: 'taper', so: { axis: 1, tip: 0.3 } }`. A decoration on the tip belongs to the last tail part.
 - Wings: folded wings are in `template_bird`. For wide open wings build each wing as one flat plane: a thick bone along the top edge and rows of feather boxes all pointing the same way. Do not twist the feathers; keep the base narrow.
-- Round things: stack octagonal slabs (the `slab` helper in `template_bird`), or put a taper above and below a box (`template_round`).
+- Round things: a body or head whose outline is round is a shell (section 10). Stacked octagonal slabs (the `slab` helper in `template_bird`) or a taper above and below a box (`template_round`) are the quick version for the Fast style.
 
 ## 8. Rules that keep models looking right
 
@@ -146,3 +148,27 @@ const res = K.BM.applyOps(K.P, ops); if (res.errors.length) throw new Error(res.
 - `ai/template_quadruped`: stands on four legs, with a body that is long front to back (flat face: set `snout.d` to 0; no ears: set `ear.h` to 0).
 - `ai/template_bird`: has a beak and wings, and thin legs.
 - `ai/template_round`: head and body are one lump and the face sits on the body (if the head reads as separate, use the biped with a thicker `body`).
+
+## 10. Shells (round bodies and heads)
+
+The way the sample bird `ai/tosappi` is made: thin plates, each lying flat on one piece of the outline, glued on from outside. `K.shell` works out where every plate goes and how it is turned.
+
+```js
+const body = K.part('body', { pivot: [0, 1, 0] });
+K.shell(body, 'egg', {
+  color: C.main,
+  rings: [[1.2, 2.2], [2.6, 4.4], [5, 5.8], [8.4, 6.2], [11.8, 5.6], [14.4, 4.2], [16, 2.4]],   // [height, half width, half depth], bottom up, to the flat sides
+  colors: [{ bands: [1, 2, 3], faces: [7, 0, 1], color: C.belly }],                          // a belly: those plates get another colour
+});
+both((s, L) => {
+  K.stick(body, L + 'eye', 'egg 4-' + (s > 0 ? 1 : 7), [-s * 0.3, 0.2], [2.4, 2.1, 0.4], C.eye, { shape: 'octa' });   // lies flat on that plate
+  K.stick(body, L + 'pupil', L + 'eye', [-s * 0.25, -0.1], [1.1, 1.2, 0.25], C.pupil);                                 // sits on the eye
+});
+```
+
+- Rings: 5 to 7, measured from the front and the side picture. A smaller first and last ring turn the ends in; a ring of 0 closes to a point (to a ridge when width and depth differ); otherwise the ends get a flat lid.
+- When half width and half depth differ, keep their difference the same on every ring (the plates then meet exactly). Use 4, 8, 12 or 16 sides then.
+- Plates are named `'<name> <band>-<face>'`: band 0 lies between the first two rings, face 0 looks to the front and the numbers go round toward +x (8 sides: 2 = the left side, 4 = the back, 6 = the right side).
+- `axis: 'z'` lays the shell front to back (a snout, a fish, a tail): rings are then `[z, half width, half height]` and face 0 looks up. `center: [x, y, z]` moves its middle line.
+- Do not paste boxes over a shell for patches: recolour plates. Hard-edged things stay boxes.
+- About 50 plates for 8 sides and 7 rings (around 650 triangles).

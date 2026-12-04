@@ -74,6 +74,7 @@ I usually ask [Claude Code](https://claude.com/claude-code) to build models in p
 3. Claude Code で新しいチャットを始めて、「ブロックモデラーで 赤いドラゴンを作って」のように頼みます。組む様子がアプリに出ます。
 4. オンの間は、スイッチの上の「AI が使う形」で、AI が組む時に使うブロックの形を選べます（形のアイコンを押すたびにオン／オフ。うすい形は使いません）。同じ物でも、選ぶ形でデザインの感じが変わります。自分で置く形はそのままです。
 5. Claude が直すと、3D の下に「前｜後」が出ます。「前」を押すと直す前の形、「後」を押すといまの形が見られます（「前」を出している間は、形を変えられません。保存されるのは、いつもいまの形です）。
+6. 作りたい物の体や頭に丸みがある時、AI は、輪郭に沿って角度をつけた薄いブロックを並べて組みます（kit フォルダの見本の鳥と同じ作り・1.6.0 から）。目や口は、並べた薄いブロックの上にぴったり置きます。形は、角ばった面の集まりのままです。「はやい」は、これまでどおり大きなブロックで四角く組みます。前の版から入れかえた時は、スイッチを一度オフにしてからオンにし、出てきた案内の「1行を コピー」を押して Claude Code に貼り直してください（貼り直すまでは、これまでの組み方のままです）。
 
 つなぎ口はこの PC の中（127.0.0.1）だけで、オフの間は開きません。
 
@@ -84,6 +85,7 @@ From 1.4.0, Claude Code can build right inside the open app. Nothing else (such 
 3. Start a new chat in Claude Code and ask something like "Make a red dragon in BlockModeler". You see it being built in the app.
 4. While it is on, "Shapes for AI" above the switch lets you choose which block shapes the AI may use (click a shape icon to switch it on or off; faint ones are not used). The same thing gets a different look depending on the shapes. Shapes you place yourself are not limited.
 5. After Claude edits the model, "Before | After" appears under the 3D view. Press "Before" to see the shape before the edit and "After" to see the current shape (while "Before" is on, you cannot change the shape; what gets saved is always the current shape).
+6. When what you want to build has a round-looking body or head, the AI builds it from thin blocks laid side by side along the outline, each tilted at an angle (the same way as the sample bird in the kit folder; from 1.6.0). Eyes and mouths are placed flat on those thin blocks. The faces are still flat and angular. "Fast" stays boxy, built from big blocks as before. If you are coming from an older version, turn the switch off and on again, press "Copy the line" and paste it into Claude Code once more (until you do, the AI keeps building the old way).
 
 The connection stays inside this PC (127.0.0.1) and is closed while the switch is off.
 

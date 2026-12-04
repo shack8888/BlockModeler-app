@@ -6,7 +6,7 @@ There are three build styles. They trade time for finish. In the app's **Build w
 |---|---|---|---|
 | **Fast** | Copy a template and change its sizes and colors | about 10 minutes | The quickest result. The head and body stay boxy |
 | **Standard** | Lay a grid over the picture, measure, then build from the numbers | about 17 minutes | Proportions that follow the picture |
-| **Careful** | Build straight from the picture, part by part, over several rounds | about 21 minutes | The most detailed result, with slanted and octagonal blocks |
+| **Careful** | Build straight from the picture, part by part, over several rounds | about 21 minutes | The most detailed result, with slanted and octagonal blocks, and round bodies as shells |
 
 The times come from building one test picture once in each style with the same AI, with the kit's build script (the second way below). Treat them as a rough guide: they change with the picture, with the AI and with the way you work.
 
@@ -47,7 +47,7 @@ Use it when the proportions of the picture must carry over.
 
 1. `get_references`. Measure before building, from the straight-on pictures (front, side) when there are any: take the character's height as about 24 cells and write down, for each part, its left, right, bottom and top edge in cells, and its width and height. Depths come from the side picture; with one picture only, estimate them and say so.
 2. If the pose is tilted (a leaning head, a raised leg), measure it as drawn, then straighten it: the model stands upright, and left and right use the average of the two sides.
-3. `new_model` (`"keep_references": true`), then build from the numbers, one `edit_model` call per body area.
+3. `new_model` (`"keep_references": true`), then build from the numbers, one `edit_model` call per body area. A body or head that is round in the pictures can take its widths and depths at each height straight into a `shell` op (see "Shells" below).
 4. `compare_reference` for each picture that has a direction. Fix proportions first, then the face, then details: one or two rounds per direction.
 
 **In the kit folder**
@@ -75,7 +75,7 @@ Use it when the finish matters most. This is the default.
 **With the app connected**
 
 1. `get_references`. Study the pictures before building: the list of parts, the colors, and what makes this character itself. Look at the eyes first.
-2. `new_model` (`"keep_references": true`), then build part by part: body, head, face, limbs, details. Where the picture is round or pointed, use tilted blocks and the other shapes instead of one plain box, within the shapes `get_model` allows.
+2. `new_model` (`"keep_references": true`), then build part by part: body, head, face, limbs, details. A body or head whose outline is round is a shell (`{"op":"shell"}`, see "Shells" below), and its eyes and mouth go on with `{"op":"stick"}`. Where the picture is pointed, use tilted blocks and the other shapes instead of one plain box, within the shapes `get_model` allows.
 3. `screenshot` (view "four") and `compare_reference` for each picture that has a direction. Fix in rounds until the model reads as the picture from every side: overall shape, then the face, then details.
 4. Make sure flicker is 0. Add a walk only when the person asks.
 
@@ -83,7 +83,18 @@ Use it when the finish matters most. This is the default.
 
 1. Put the picture at `ai/<name>/ref.png`.
 2. Study the picture before writing: the list of parts, the colors, and what makes this character itself. Zoom into the eyes first.
-3. Write `ai/<name>/model.mjs` from scratch, part by part (CHEATSHEET section 2 gives the order). Where the picture is round or pointed, use slanted blocks and the other shapes (`octa`, `taper`, `hex`, `pyramid`) instead of one plain box.
+3. Write `ai/<name>/model.mjs` from scratch, part by part (CHEATSHEET section 2 gives the order). A body or head whose outline is round is a shell (`K.shell`, CHEATSHEET section 10). Where the picture is pointed, use slanted blocks and the other shapes (`taper`, `pyramid`, `hex`) instead of one plain box.
 4. Build and look at `compare.png`. For the face and other small areas, add close-ups with `close.json`.
 5. Fix in rounds until the model reads as the picture from every side: overall shape, then the face, then details. The test model took six builds.
 6. Check `anim_1.png` for the walk and make sure `zfight.txt` lists nothing.
+
+## Shells
+
+A plain or slab-stacked body reads as a pile of boxes. The sample bird `ai/tosappi` is built another way: its egg-shaped body is a **shell** of thin plates, each one turned to lie flat on one piece of the outline and glued on from outside, so the surface is made of many angled facets. Use it for anything whose outline is round from the front and the side: an egg-shaped body, a round head, a fat fish, a beak or a snout (with `"axis": "z"`). Keep hard-edged things (robots, furniture, legs, a box-shaped head) as boxes.
+
+1. **Measure rings.** Pick 5 to 7 heights from the bottom to the top of the round part. At each height write the half width and the half depth of the outline (from the front and the side picture), to the flat sides. Start and end with a smaller ring so the top and the bottom turn in; a ring of 0 closes to a point (to a ridge when width and depth differ).
+2. **Keep the stretch even.** When half width and half depth differ, keep their difference the same on every ring. Then every plate meets its neighbours exactly. The answer (or the build log) says when a seam stays open.
+3. **Build it.** With the app connected: `{"op":"shell","part":"body","name":"egg","color":"#…","rings":[[y, half width, half depth], …]}`. In the kit folder: `K.shell(body, 'egg', { color, rings })`. Eight sides is the usual look; 6 is chunkier, 12 is rounder.
+4. **Colour patches are plates.** A belly or a face mask is not a box pasted on top: give those plates another colour with `colors` (`[{ "bands": [1, 2, 3], "faces": [7, 0, 1], "color": "#…" }]`). Band 0 lies between the first two rings; face 0 looks to the front and the numbers go round toward +x.
+5. **Details lie on a plate.** Eyes, a mouth, cheeks: `{"op":"stick","on":"egg 4-1","at":[across, up],"size":[w, h, thickness]}` (kit: `K.stick`) lays a thin block flat on that plate, turned with it. A pupil sticks on the eye. For the other side use face (sides minus k) and the opposite "across".
+6. Feathers, crests, horns and claws on a shell are bars: a taper at the base, a box in the middle, a taper at the tip.
