@@ -53,11 +53,11 @@ Screen languages: Japanese, English, Spanish, Portuguese, Korean and Simplified 
 2. 「のばす」でブロックの面の色つきのつまみを引いて、形を作ります。「回す」で傾けられます。
 3. 左上の青い「＋ ブロック」でブロックを足します。右の「形」でピラミッドや六角柱に変えられます。
 4. 「ぬる」と「バケツ」で色を付けます。色は右から選びます。
-5. 動かしたいブロックを選んで「＋ ブロックをグループに」を押すと、グループに分かれます。右の一覧で親子を確かめて、行をドラッグすると親を変えられます。選んだグループと一緒に動く子は黄色になります。
+5. 動かしたいブロックを選んで「＋ ブロックをグループに」を押すと、グループに分かれます。右の一覧で親子を確かめて、行をドラッグすると親を変えられます。選んだグループと一緒に動く子は黄色になります。「作る」でグループを動かす時も回す時も、はじめは「子も いっしょ」です。「このグループだけ」を選ぶと子はその場に残ります（子に動きがある時は「子も いっしょ」でしか回せません）。
 6. 上の「動き」を開いて、グループを選び、輪を回して「再生」を押します。
 7. 右上の「Roblox へ書き出す」で `.fbx` を作り、Studio の「3D をインポート」で入れます。
 
-Choose "Game props" in the first window. Right-drag turns the view and the wheel zooms; the arrow keys work too (← → turn, ↑ ↓ zoom, Shift+arrows pan). Use "Stretch" to pull the colored handles and "Rotate" to tilt. The blue "Box" button at the top left adds a box, and "Shape" on the right changes its shape. Color it with "Paint" and "Fill". To make a piece movable, select it and press "+ Box to group"; the list on the right shows the parent-child tree, and dragging a row changes its parent. Then open "Animate", pick a group, turn the ring and press "Play". Finally, "Export to Roblox" makes a `.fbx` for Studio's Import 3D.
+Choose "Game props" in the first window. Right-drag turns the view and the wheel zooms; the arrow keys work too (← → turn, ↑ ↓ zoom, Shift+arrows pan). Use "Stretch" to pull the colored handles and "Rotate" to tilt. The blue "Box" button at the top left adds a box, and "Shape" on the right changes its shape. Color it with "Paint" and "Fill". To make a piece movable, select it and press "+ Box to group"; the list on the right shows the parent-child tree, and dragging a row changes its parent. In "Build", groups move and rotate "With children" by default. Choose "This group only" to leave the children in place (if a child is animated, you can only rotate "With children"). Then open "Animate", pick a group, turn the ring and press "Play". Finally, "Export to Roblox" makes a `.fbx` for Studio's Import 3D.
 
 ## Claude に頼んで作る / Make models by asking Claude
 

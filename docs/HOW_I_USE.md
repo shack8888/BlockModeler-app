@@ -28,7 +28,7 @@ I do not write code. I tell Claude Code what I want in plain words, look at the 
    - 元の絵からだいぶ変わったので、絵に忠実にして
 
    言葉で「どこ」を伝えにくい時は、アプリの **赤ペン** を使います。直してほしい所を なぞって 赤くぬり（色が付くのは なぞった所だけです。ブロックの一部だけでも、いくつかのブロックにまたがっても ぬれます）、「もっと大きく」のように書いて 保存すると、モデルのとなりに `<名前>.redpen.json` ができます。Claude に「赤ペン見て」と言えば、どのブロックの どの面の どのあたりかまで読んで直します。ぬった赤は 目じるしだけで、モデルの色は変わりません。回しても ぬった所に付いたままです。
-5. **自分で仕上げる**：アプリの「開く」で `ai/<名前>/<名前>.blockmodel` を開き、形や色、グループの親子を自分で調整します。Claude が ななめに置いたブロックからも「つなぐ」（C）でまっすぐのばし、R で曲げられます。「保存」（Ctrl+S）は開いたファイルに上書きします。手で直したあとに Claude に頼む時は、保存してから頼みます。Claude はいちばん新しいファイルから直します。
+5. **自分で仕上げる**：アプリの「開く」で `ai/<名前>/<名前>.blockmodel` を開き、形や色、グループの親子を自分で調整します。「作る」で子をその場に残して親を動かす時や回す時は、「子も いっしょ」から「このグループだけ」に切り替えます。子に動きがある時は「子も いっしょ」でしか回せません。Claude が ななめに置いたブロックからも「つなぐ」（C）でまっすぐのばし、R で曲げられます。「保存」（Ctrl+S）は開いたファイルに上書きします。手で直したあとに Claude に頼む時は、保存してから頼みます。Claude はいちばん新しいファイルから直します。
 6. **Roblox に入れる**：アプリの「Roblox へ書き出す」で作った `.fbx` を、Studio の「3D をインポート」で入れます。アプリで手直ししない時は、Claude が作った `ai/<名前>/<名前>.fbx` をそのまま入れられます。`.glb` は GLB ビューアや Blender で見る用です。
 
 ## アプリと直接つなぐ（MCP・1.4.0 から）
@@ -109,7 +109,7 @@ Chrome の場所が標準と違う時は、環境変数 `CHROME` に場所を入
    - That drifted from the picture, stay faithful to it
 
    When it is hard to say where in words, use the app's **Red pen**. Drag over the spots you want fixed to paint them red (only where you drag gets the paint: a part of a box, or across several boxes), write something like "make it bigger" and save. It writes `<name>.redpen.json` next to the model. Tell Claude "check the red pen" and it reads each note with the box, the face and the part of it you painted. The red is only a marker: the colours of the model do not change, and it stays where you painted when you turn the view.
-5. **Finish by hand**: open `ai/<name>/<name>.blockmodel` with "Open" in the app, then adjust shapes, colors and the group tree. You can extend boxes with "Link" (C) even from the tilted boxes Claude placed, and bend them with R. Save (Ctrl+S) writes back to the file you opened. If you edited by hand, save before asking Claude for more changes, so it works from your newest file.
+5. **Finish by hand**: open `ai/<name>/<name>.blockmodel` with "Open" in the app, then adjust shapes, colors and the group tree. In "Build", switch from "With children" to "This group only" to move or rotate the parent while leaving its children in place. If a child is animated, you can only rotate the parent "With children". You can extend boxes with "Link" (C) even from the tilted boxes Claude placed, and bend them with R. Save (Ctrl+S) writes back to the file you opened. If you edited by hand, save before asking Claude for more changes, so it works from your newest file.
 6. **Put it in Roblox**: export a `.fbx` with "Export to Roblox" and bring it in with Studio's Import 3D. If you did not edit it in the app, `ai/<name>/<name>.fbx` from Claude works directly. The `.glb` is for GLB viewers and Blender.
 
 ## Connect the app directly (MCP, from 1.4.0)
